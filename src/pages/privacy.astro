@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Dashcam.io privacy policy"
+  description="What the Dashcam.io Android app records, what stays on your phone and what it sends."
+>
+  <main class="wrap page">
+    <p><a href="/">Dashcam.io</a></p>
+    <h1>Privacy policy</h1>
+    <p>Last updated: 26 December 2026</p>
+    <p>
+      This policy covers the Dashcam.io app for Android, made by ByteFlowers.
+      Questions and requests: <a href="mailto:contact@byteflowers.com">contact@byteflowers.com</a>.
+    </p>
+
+    <h2>What stays on your phone</h2>
+    <p>
+      Video, sound, the trip history (positions, speed, distance, place names),
+      detected impacts and object detection results are stored in the app's
+      private storage. We do not receive them. Object detection runs on the phone.
+      Sound is recorded by default; you can turn it off.
+    </p>
+    <p>
+      Old unlocked clips are deleted automatically when the storage limit you
+      chose is reached. You can delete clips and trips in the app. Uninstalling
+      removes everything the app stored on the phone.
+    </p>
+
+    <h2>What leaves your phone</h2>
+    <ul>
+      <li>
+        <strong>Place names.</strong> During a trip your position is sent to the
+        geocoding service built into Android (on most phones, Google) to name
+        the place you are in.
+      </li>
+      <li>
+        <strong>Speed limits.</strong> While speed alerts are on (they are on by
+        default), your position is sent to the public
+        <a href="https://overpass-api.de">Overpass API</a> to read the limit of
+        the road. Turn speed alerts off in Settings to stop this.
+      </li>
+      <li>
+        <strong>Maps.</strong> When you open a trip map, map images are loaded
+        from <a href="https://operations.osmfoundation.org/policies/tiles/">OpenStreetMap</a>,
+        which sees the area shown and your IP address.
+      </li>
+      <li>
+        <strong>Usage statistics.</strong> We use PostHog, hosted in the United
+        States, to see which features work and what fails: for example that a
+        recording started or stopped, its length and settings, that an impact was
+        detected and at what speed, and error messages. PostHog also receives
+        device and app details (model, Android version, app version), a random
+        identifier and your IP address, from which it can estimate a region. We
+        do not send it your videos, sound or positions.
+      </li>
+      <li>
+        <strong>What you share.</strong> A clip, export or report goes where you
+        send it. A video may show your speed, place and time, and other people.
+      </li>
+      <li>
+        <strong>Android backup.</strong> If backup is on in your phone, Android
+        may copy part of the app's data to your Google account or a new phone.
+      </li>
+    </ul>
+
+    <h2>Accounts from earlier versions</h2>
+    <p>
+      The current version does not offer sign-in or paid features. If you signed
+      in with an earlier version, your email address and name are held by Google
+      Firebase Authentication, and your usage statistics are linked to your
+      account identifier. If you connected Google Drive, the files you chose to
+      upload, and any automatic uploads you turned on, are in your own Drive.
+      See <a href="/delete-account/">how to delete your account</a>.
+    </p>
+
+    <h2>Why, and for how long</h2>
+    <p>
+      We use this data to run the app and to fix and improve it, not for
+      advertising, and we do not sell it. Usage statistics are kept as long as
+      they are useful for that. Account data is kept until you delete the account.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can ask to see, correct or delete the data we hold about you, or object
+      to its use, by writing to
+      <a href="mailto:contact@byteflowers.com">contact@byteflowers.com</a>. Without
+      an account we usually cannot tell which statistics are yours. You can also
+      complain to your local data protection authority.
+    </p>
+
+    <h2>Recording other people</h2>
+    <p>
+      Laws on dashcams and on recording sound differ between countries. You are
+      responsible for using the app lawfully where you drive.
+    </p>
+
+    <h2>Children</h2>
+    <p>The app is meant for drivers and is not directed at children.</p>
+
+    <h2>Changes</h2>
+    <p>We will update this page when the app's handling of data changes.</p>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page { max-width: 680px; padding-top: 48px; padding-bottom: 64px; line-height: 1.65; }
+  h1 { margin: 24px 0 8px; }
+  h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 10px; }
+  a { text-decoration: underline; }
+</style>
