@@ -5,14 +5,14 @@ import Footer from '../components/Footer.astro';
 
 <BaseLayout
   title="Dashcam.io privacy policy"
-  description="What the Dashcam.io Android app records, what stays on your phone and what it sends."
+  description="What the Dashcam.io apps for Android and iPhone record, what stays on your phone and what it sends."
 >
   <main class="wrap page">
     <p><a href="/">Dashcam.io</a></p>
     <h1>Privacy policy</h1>
     <p>Last updated: 26 December 2026</p>
     <p>
-      This policy covers the Dashcam.io app for Android, made by ByteFlowers.
+      This policy covers the Dashcam.io apps for Android and iPhone, made by ByteFlowers.
       Questions and requests: <a href="mailto:contact@byteflowers.com">contact@byteflowers.com</a>.
     </p>
 
@@ -26,34 +26,38 @@ import Footer from '../components/Footer.astro';
     <p>
       Old unlocked clips are deleted automatically when the storage limit you
       chose is reached. You can delete clips and trips in the app. Uninstalling
-      removes everything the app stored on the phone.
+      removes everything the app stored on the phone. Clips you saved or shared
+      elsewhere, such as to your photo library, stay where you put them.
     </p>
 
     <h2>What leaves your phone</h2>
     <ul>
       <li>
         <strong>Place names.</strong> During a trip your position is sent to the
-        geocoding service built into Android (on most phones, Google) to name
-        the place you are in.
+        geocoding service built into your phone to name the place you are in:
+        Apple on iPhone, and on most Android phones Google.
       </li>
       <li>
         <strong>Speed limits.</strong> While speed alerts are on (they are on by
-        default), your position is sent to the public
-        <a href="https://overpass-api.de">Overpass API</a> to read the limit of
-        the road. Turn speed alerts off in Settings to stop this.
+        default), the public <a href="https://overpass-api.de">Overpass API</a> is
+        asked for the speed limits of the roads near you. Android sends your
+        position. iPhone sends only a surrounding area a few kilometres wide,
+        aligned to a fixed grid. Turn speed alerts off in Settings to stop this.
       </li>
       <li>
-        <strong>Maps.</strong> When you open a trip map, map images are loaded
-        from <a href="https://operations.osmfoundation.org/policies/tiles/">OpenStreetMap</a>,
-        which sees the area shown and your IP address.
+        <strong>Maps.</strong> When you open a trip map, map images of the area
+        shown are loaded: on Android from
+        <a href="https://operations.osmfoundation.org/policies/tiles/">OpenStreetMap</a>,
+        on iPhone from Apple Maps. The map provider sees that area and your IP
+        address.
       </li>
       <li>
         <strong>Usage statistics.</strong> We use PostHog, hosted in the United
         States, to see which features work and what fails: for example that a
         recording started or stopped, its length and settings, that an impact was
-        detected and at what speed, and error messages. PostHog also receives
-        device and app details (model, Android version, app version), a random
-        identifier and your IP address, from which it can estimate a region. We
+        detected (on Android with the speed at the time, on iPhone with its
+        strength), and error messages. PostHog also receives device and app
+        details (model, system version, app version), a random identifier and your IP address, from which it can estimate a region. We
         do not send it your videos, sound or positions.
       </li>
       <li>
@@ -61,12 +65,15 @@ import Footer from '../components/Footer.astro';
         send it. A video may show your speed, place and time, and other people.
       </li>
       <li>
-        <strong>Android backup.</strong> If backup is on in your phone, Android
-        may copy part of the app's data to your Google account or a new phone.
+        <strong>Phone backup.</strong> If backup is on, Android may copy part of
+        the app's data to your Google account or a new phone. On iPhone,
+        recordings and trip history are left out of iCloud and computer backups;
+        app settings may be included. Clips you save to your photo library follow
+        your photo backup settings.
       </li>
     </ul>
 
-    <h2>Accounts from earlier versions</h2>
+    <h2>Accounts from earlier Android versions</h2>
     <p>
       The current version does not offer sign-in or paid features. If you signed
       in with an earlier version, your email address and name are held by Google
