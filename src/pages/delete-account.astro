@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+
+const subject = encodeURIComponent('Delete my dashcam.io account');
+---
+
+<BaseLayout
+  title="Delete your Dashcam.io account"
+  description="How to delete your Dashcam.io account and the data linked to it."
+>
+  <main class="wrap page">
+    <p><a href="/">Dashcam.io</a></p>
+    <h1>Delete your account</h1>
+    <p>
+      Dashcam.io is an app by ByteFlowers. You do not need an account to record,
+      and the current version does not offer sign-in. If you made an account with
+      an earlier version, you can delete it in either of these ways.
+    </p>
+
+    <h2>In the app</h2>
+    <p>
+      If your version shows your account in Settings: open <strong>Settings</strong>,
+      choose to delete your account, and confirm. The account is deleted at once.
+    </p>
+
+    <h2>By email</h2>
+    <p>
+      Write to <a href={`mailto:contact@byteflowers.com?subject=${subject}`}>contact@byteflowers.com</a>
+      from the address of your account. You do not need the app installed. We
+      delete the account within 30 days and reply when it is done.
+    </p>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>Your account: email address, name and sign-in details.</li>
+      <li>Anything an earlier version stored on our servers under that account.</li>
+      <li>If you ask by email, the usage statistics linked to your account.</li>
+    </ul>
+
+    <h2>What stays</h2>
+    <ul>
+      <li>
+        Videos and trips on your phone. We cannot reach them: delete them in the
+        app, or uninstall it.
+      </li>
+      <li>Files you sent to your own Google Drive. Delete them in Drive.</li>
+      <li>
+        A Google Play subscription, if you have one. Cancel it in Google Play.
+      </li>
+    </ul>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page { max-width: 680px; padding-top: 48px; padding-bottom: 64px; line-height: 1.65; }
+  h1 { margin: 24px 0 16px; }
+  h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+  ul { padding-left: 20px; }
+  a { text-decoration: underline; }
+</style>

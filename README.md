@@ -60,7 +60,7 @@ Static output, rsynced to shared hosting:
 ```sh
 npm run build
 
-rsync -avz --delete \
+rsync -avz \
   --exclude='.well-known/acme-challenge/' \
   --rsync-path="LC_ALL=C rsync" \
   dist/ o2switch:dashcam.byteflowers.com/
@@ -81,3 +81,7 @@ Detailed deployment notes, gotchas (TLS cert dependency, locale spam), and desig
 ## License
 
 Part of the dashcam-io project by [ByteFlowers](https://byteflowers.com).
+
+## Deploy without `--delete`
+
+`robots.txt`, `sitemap.xml` and a Google site verification file exist only on the server, and `--delete` would remove them.

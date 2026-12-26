@@ -123,7 +123,7 @@ The remote is o2switch shared hosting. No Node runtime there — we ship the `di
 npm run build
 
 # 2. Deploy (SSH alias `o2switch` must be configured in ~/.ssh/config)
-rsync -avz --delete \
+rsync -avz \
   --exclude='.git' \
   dist/ o2switch:dashcam.byteflowers.com/
 ```
@@ -131,7 +131,7 @@ rsync -avz --delete \
 **Gotchas:**
 
 - Every SSH/rsync command to o2switch needs `LC_ALL=C` inside the remote shell, otherwise perl locale warnings flood stderr. `rsync` needs `--rsync-path="LC_ALL=C rsync"`.
-- `--delete` removes files on the remote that aren't in `dist/`. This is what you want — it keeps the remote clean. **Exception**: if cPanel AutoSSL left Let's Encrypt challenge files under `.well-known/acme-challenge/`, `--delete` would wipe them. The workaround is to exclude that path: `--exclude='.well-known/acme-challenge/'`.
+- Do not add `--delete` (see the end of this file).
 - File permissions should end up `644` for files and `755` for dirs. rsync preserves local perms by default, so just `chmod -R u+rwX,go+rX,go-w dist/` before deploying if you've been editing on macOS.
 
 ### Verify after deploy
@@ -173,3 +173,7 @@ This site's TLS cert is managed by **cPanel AutoSSL** on o2switch, backed by Let
 - When the Play release keystore is generated, the release SHA-256 must be appended to `public/.well-known/assetlinks.json` **before** the first release ships — otherwise Android App Links fail for every Play-installed user. Today only the debug fingerprint is listed.
 - The landing page currently has a "Coming soon on Google Play" badge. When the app actually ships, replace that with a real store link.
 - If we ever add an iOS App Site Association file (`apple-app-site-association`), it lives alongside `assetlinks.json` under `public/.well-known/`. Same must-not-delete rules apply.
+
+## Deploy without `--delete`
+
+`robots.txt`, `sitemap.xml` and a Google site verification file exist only on the server, and `--delete` would remove them.
