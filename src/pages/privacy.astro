@@ -10,7 +10,7 @@ import Footer from '../components/Footer.astro';
   <main class="wrap page">
     <p><a href="/">Dashcam.io</a></p>
     <h1>Privacy policy</h1>
-    <p>Last updated: 26 December 2026</p>
+    <p>Last updated: 30 December 2026</p>
     <p>
       This policy covers the Dashcam.io apps for Android and iPhone, made by ByteFlowers.
       Questions and requests: <a href="mailto:contact@byteflowers.com">contact@byteflowers.com</a>.
@@ -56,7 +56,9 @@ import Footer from '../components/Footer.astro';
         States, to see which features work and what fails: for example that a
         recording started or stopped, its length and settings, that an impact was
         detected (on Android with the speed at the time, on iPhone with its
-        strength), and error messages. PostHog also receives device and app
+        strength), and error messages. If the Android app crashes, it sends a
+        crash report: the type of error and where in the app's code it happened,
+        without the text of the error. PostHog also receives device and app
         details (model, system version, app version), a random identifier and your IP address, from which it can estimate a region. We
         do not send it your videos, sound or positions.
       </li>
