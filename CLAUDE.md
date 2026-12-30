@@ -7,7 +7,7 @@ Static marketing + infrastructure site for the **dashcam-io** Android app. Deplo
 Two jobs, one repo:
 
 1. **Infrastructure for Android App Links + Supabase email confirmation.** The app's email signup flow depends on `/.well-known/assetlinks.json` being served from this domain — without it, Android won't verify the App Link and Supabase confirmation emails strand users in their browser instead of returning them to the app. This is the load-bearing reason the site exists.
-2. **Marketing landing page** for the app — explains what dashcam-io does, shows the brand, links to download (coming soon on Play).
+2. **Marketing landing page** for the app — explains what dashcam-io does, shows the brand, links to Google Play.
 
 Everything else (email templates, SMTP docs) is supporting material used by the Android app's auth flow.
 
@@ -171,7 +171,6 @@ This site's TLS cert is managed by **cPanel AutoSSL** on o2switch, backed by Let
 ## Things to reconsider / open questions
 
 - When the Play release keystore is generated, the release SHA-256 must be appended to `public/.well-known/assetlinks.json` **before** the first release ships — otherwise Android App Links fail for every Play-installed user. Today only the debug fingerprint is listed.
-- The landing page currently has a "Coming soon on Google Play" badge. When the app actually ships, replace that with a real store link.
 - If we ever add an iOS App Site Association file (`apple-app-site-association`), it lives alongside `assetlinks.json` under `public/.well-known/`. Same must-not-delete rules apply.
 
 ## Deploy without `--delete`
